@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build TicTacToe (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "Build", "--config", "Debug"],
+            "group": { "kind": "build", "isDefault": true }
+        }
+    ]
+}
