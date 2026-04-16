@@ -67,11 +67,21 @@ bool Board::IsBoardFull() const
     {
         for(int j = 0; j < xSize_; j++)
         {
-            if(IsCellFull(xSize_, ySize_) == Board::EMPTYCHAR)
+            if(IsCellFull(xSize_, ySize_))
             {
                 return false;
             }
         }
     }
     return true;
+}
+
+int Board::GetXSize() const
+{
+    return xSize_;
+}
+
+int Board::GetYSize() const
+{
+    return ySize_;
 }
