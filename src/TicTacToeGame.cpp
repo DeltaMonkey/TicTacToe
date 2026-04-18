@@ -1,10 +1,13 @@
 #include "../Includes/TicTacToeGame.h"
+#include "../Includes/LogManager.h"
 
 #include <iostream>
+#include <format>
+#include <source_location>
 
 TicTacToeGame::TicTacToeGame(int xSize, int ySize) : board_(xSize, ySize)
 {
-
+    logManager_ = LogManager::GetInstance("Logs");
 }
 
 bool TicTacToeGame::CheckWin() const
@@ -66,18 +69,28 @@ bool TicTacToeGame::IsGameOver() const
     return false;
 }
 
-bool TicTacToeGame::MakeMove(int xPosition, int yPosition)
+bool TicTacToeGame::MakeMove(int xPosition, int yPosition, char player)
 {
-    board_.SetCell(1, 1, 'X');
-    board_.SetCell(1, 1, 'O');
-    std::cout << board_.GetCell(1, 1) << "\n";
-    std::cout << board_.GetCell(0, 1) << "\n";
-    std::cout << board_.GetCell(5, 5) << "\n";
+    if(!IsGameOver() || CheckWin())
+    {
+        logManager_->logInfo(std::source_location::current(), std::format("{} Makes move to ({},{})", player, xPosition, yPosition));
+        board_.SetCell(xPosition, yPosition, player);
 
-    board_.SetCell(0, 0, 'X');  
-    board_.SetCell(2, 2, 'X');  
+        if(CheckWin())
+        {
+            logManager_->logInfo(std::source_location::current(), std::format("{} Is Won.", player));
+            std::cout << player << " Is Won." << "\n";
+        }
+        else
+        {
+            if(IsGameOver()) {
+                logManager_->logInfo(std::source_location::current(), "A Draw!");
+                std::cout << "A Draw!\n";
+            }
 
-    std::cout << "CheckWin: " << CheckWin() << "\n";
+            return false;
+        }
+    }
 
-    return false;
+    return true;
 }

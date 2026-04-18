@@ -2,6 +2,7 @@
 
 #include "IGame.h"
 #include "Board.h"
+#include "../Includes/LogManager.h"
 
 class TicTacToeGame : public IGame
 {
@@ -9,10 +10,11 @@ class TicTacToeGame : public IGame
         TicTacToeGame(int xSize, int ySize);
         bool CheckWin() const override;
         bool IsGameOver() const override;
-        bool MakeMove(int xPosition, int yPosition) override;
+        bool MakeMove(int xPosition, int yPosition, char player) override;
 
     protected:
         Board board_;
+        LogManager* logManager_ = nullptr;
 
         bool CheckWin(char player) const;
 };
