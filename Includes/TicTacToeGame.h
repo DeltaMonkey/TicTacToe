@@ -12,6 +12,8 @@ class TicTacToeGame : public IGame
         bool IsGameOver() const override;
         bool MakeMove(int xPosition, int yPosition, char player) override;
 
+        void DrawBoard();
+
     protected:
         Board board_;
         LogManager* logManager_ = nullptr;

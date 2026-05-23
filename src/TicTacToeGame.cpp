@@ -1,5 +1,6 @@
 #include "../Includes/TicTacToeGame.h"
 #include "../Includes/LogManager.h"
+#include "../Includes/ConsoleRenderer.h"
 
 #include <iostream>
 #include <format>
@@ -93,4 +94,10 @@ bool TicTacToeGame::MakeMove(int xPosition, int yPosition, char player)
     }
 
     return true;
+}
+
+void TicTacToeGame::DrawBoard() 
+{
+    ConsoleRenderer renderer;
+    renderer.RenderBoard(board_);
 }
