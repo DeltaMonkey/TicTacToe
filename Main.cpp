@@ -2,6 +2,9 @@
 #include "Includes/Board.h"
 #include "Includes/TicTacToeGame.h"
 
+#include "Includes/ConsoleInputHandler.h"
+
+#include <utility>
 #include <iostream>
 
 int main()
@@ -9,14 +12,21 @@ int main()
     std::cout << "Hello World \n";
 
     TicTacToeGame ticTacToeGame(3, 3);
+    ConsoleInputHandler ConsoleInputHandler;
 
+    int menuSelection = ConsoleInputHandler.GetMenuSelection(3);
+
+    std::cout << "Menu selection is: " << menuSelection << "\n"; 
+
+    std::pair<int, int> coordinate = ConsoleInputHandler.GetCoordinates();
+    ticTacToeGame.MakeMove(coordinate.first, coordinate.second, Board::XCHAR);
     ticTacToeGame.DrawBoard();
 
-    ticTacToeGame.MakeMove(0, 0, Board::XCHAR);
-    ticTacToeGame.MakeMove(0, 1, Board::OCHAR);
-    ticTacToeGame.MakeMove(1, 1, Board::XCHAR);
-    ticTacToeGame.MakeMove(2, 1, Board::OCHAR);
-    ticTacToeGame.MakeMove(2, 2, Board::XCHAR);
-
+    coordinate = ConsoleInputHandler.GetCoordinates();
+    ticTacToeGame.MakeMove(coordinate.first, coordinate.second, Board::XCHAR);
+    ticTacToeGame.DrawBoard();
+    
+    coordinate = ConsoleInputHandler.GetCoordinates();
+    ticTacToeGame.MakeMove(coordinate.first, coordinate.second, Board::XCHAR);
     ticTacToeGame.DrawBoard();
 }

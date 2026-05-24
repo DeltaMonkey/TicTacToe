@@ -6,7 +6,8 @@
 #include <format>
 #include <source_location>
 
-TicTacToeGame::TicTacToeGame(int xSize, int ySize) : board_(xSize, ySize)
+TicTacToeGame::TicTacToeGame(int xSize, int ySize) 
+    : board_(xSize, ySize)
 {
     logManager_ = LogManager::GetInstance("Logs");
 }
