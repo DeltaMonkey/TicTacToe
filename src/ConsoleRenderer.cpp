@@ -45,10 +45,15 @@ void ConsoleRenderer::RenderBoard(const Board& board)
 
 void ConsoleRenderer::RenderMessage(const std::string& message)
 {
-
+    std::cout << message << "\n";
 }
 
 void ConsoleRenderer::RenderMenu(const std::vector<std::string>& options)
 {
-    
+    std::cout << "--- Menu ---\n";
+    for (size_t i = 0; i < options.size(); ++i)
+    {
+        std::cout << (i + 1) << ". " << options[i] << "\n";
+    }
+    std::cout << "------------\n";
 }

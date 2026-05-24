@@ -63,11 +63,11 @@ bool Board::IsCellFull(int xPosition, int yPosition) const
 
 bool Board::IsBoardFull() const
 {
-    for (int i = 0; i < ySize_; i++)
+    for (int y = 0; y < ySize_; y++)
     {
-        for(int j = 0; j < xSize_; j++)
+        for(int x = 0; x < xSize_; x++)
         {
-            if(IsCellFull(xSize_, ySize_))
+            if(!IsCellFull(x, y))
             {
                 return false;
             }

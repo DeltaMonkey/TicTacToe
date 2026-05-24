@@ -1,4 +1,4 @@
-#include "../Includes/LogManager.h";
+#include "../Includes/LogManager.h"
 
 #include <iostream>
 #include <format>

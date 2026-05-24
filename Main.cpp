@@ -1,32 +1,29 @@
-#include "Includes/LogManager.h"
-#include "Includes/Board.h"
+#include "Includes/ConsoleInputHandler.h"
+#include "Includes/ConsoleRenderer.h"
 #include "Includes/TicTacToeGame.h"
 
-#include "Includes/ConsoleInputHandler.h"
-
-#include <utility>
 #include <iostream>
 
 int main()
 {
-    std::cout << "Hello World \n";
-
-    TicTacToeGame ticTacToeGame(3, 3);
-    ConsoleInputHandler ConsoleInputHandler;
-
-    int menuSelection = ConsoleInputHandler.GetMenuSelection(3);
-
-    std::cout << "Menu selection is: " << menuSelection << "\n"; 
-
-    std::pair<int, int> coordinate = ConsoleInputHandler.GetCoordinates();
-    ticTacToeGame.MakeMove(coordinate.first, coordinate.second, Board::XCHAR);
-    ticTacToeGame.DrawBoard();
-
-    coordinate = ConsoleInputHandler.GetCoordinates();
-    ticTacToeGame.MakeMove(coordinate.first, coordinate.second, Board::XCHAR);
-    ticTacToeGame.DrawBoard();
+    ConsoleRenderer renderer;
+    ConsoleInputHandler inputHandler;
     
-    coordinate = ConsoleInputHandler.GetCoordinates();
-    ticTacToeGame.MakeMove(coordinate.first, coordinate.second, Board::XCHAR);
-    ticTacToeGame.DrawBoard();
+    // Test the Menu Selection from Day 10
+    renderer.RenderMessage("Welcome to Tic-Tac-Toe!");
+    renderer.RenderMenu({"Start Game", "Exit"});
+    
+    int menuSelection = inputHandler.GetMenuSelection(2);
+    
+    if (menuSelection == 2)
+    {
+        renderer.RenderMessage("Exiting...");
+        return 0;
+    }
+
+    // Day 11 & Day 12 Architecture: Dependency Injection and Game Loop inside start()
+    TicTacToeGame ticTacToeGame(&renderer, &inputHandler, 3, 3);
+    ticTacToeGame.start();
+
+    return 0;
 }

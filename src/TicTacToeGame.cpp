@@ -1,23 +1,55 @@
 #include "../Includes/TicTacToeGame.h"
 #include "../Includes/LogManager.h"
-#include "../Includes/ConsoleRenderer.h"
 
 #include <iostream>
 #include <format>
 #include <source_location>
 
-TicTacToeGame::TicTacToeGame(int xSize, int ySize) 
-    : board_(xSize, ySize)
+TicTacToeGame::TicTacToeGame(IRenderer* renderer, IInputHandler* inputHandler, int xSize, int ySize) 
+    : board_(xSize, ySize), renderer_(renderer), inputHandler_(inputHandler), currentPlayer_(Board::XCHAR)
 {
     logManager_ = LogManager::GetInstance("Logs");
 }
 
+void TicTacToeGame::start()
+{
+    currentPlayer_ = Board::XCHAR;
+    
+    renderer_->RenderMessage("Game Started!");
+    
+    while (!IsGameOver())
+    {
+        renderer_->RenderBoard(board_);
+        renderer_->RenderMessage(std::string("Player ") + currentPlayer_ + "'s turn.");
+        
+        std::pair<int, int> coords = inputHandler_->GetCoordinates();
+        
+        if (MakeMove(coords.first, coords.second, currentPlayer_))
+        {
+            if (CheckWin())
+            {
+                renderer_->RenderBoard(board_);
+                renderer_->RenderMessage(std::string("Player ") + currentPlayer_ + " won!");
+                break;
+            }
+            else if (IsGameOver())
+            {
+                renderer_->RenderBoard(board_);
+                renderer_->RenderMessage("It's a draw!");
+                break;
+            }
+            SwitchPlayer();
+        }
+        else
+        {
+            renderer_->RenderMessage("Invalid move! Please try again.");
+        }
+    }
+}
+
 bool TicTacToeGame::CheckWin() const
 {   
-    bool isPlayerXWin = CheckWin(Board::XCHAR);
-    bool isPlayerOWin = CheckWin(Board::OCHAR);
-
-    return isPlayerXWin || isPlayerOWin;
+    return CheckWin(Board::XCHAR) || CheckWin(Board::OCHAR);
 }
 
 bool TicTacToeGame::CheckWin(char player) const{
@@ -26,79 +58,59 @@ bool TicTacToeGame::CheckWin(char player) const{
     int slashCount = 0;
     int backSlashCount = 0;
     
-    for(int j = 0; j < board_.GetYSize(); j++)
+    // Check rows and columns
+    for(int y = 0; y < board_.GetYSize(); y++)
     {
-        for(int i = 0; i < board_.GetXSize(); i++)
-        {
-            if(board_.GetCell(i, j) == player)
-            {
-                horizontalCount++;
-            }
-            
-            if(board_.GetCell(j, i) == player)
-            {
-                verticalCount++;
-            }
-            
-            if(i == j && board_.GetCell(i, j) == player)
-            {
-                backSlashCount++;
-            }
-
-            if(i+j == board_.GetXSize() - 1 && board_.GetCell(i, j) == player)
-            {
-                slashCount++;
-            }
-        } 
-        if(horizontalCount == board_.GetXSize() || verticalCount == board_.GetXSize() || backSlashCount == board_.GetXSize() || slashCount == board_.GetXSize())
-        {
-            break;
-        }
         horizontalCount = 0;
         verticalCount = 0;
+        for(int x = 0; x < board_.GetXSize(); x++)
+        {
+            if(board_.GetCell(x, y) == player) horizontalCount++;
+            if(board_.GetCell(y, x) == player) verticalCount++; // Assuming square board for simplicity
+        } 
+        if(horizontalCount == board_.GetXSize() || verticalCount == board_.GetYSize())
+        {
+            return true;
+        }
     }
     
-    if(horizontalCount == board_.GetXSize()) return true;
-    if(verticalCount == board_.GetXSize()) return true;
-    if(backSlashCount == board_.GetXSize()) return true;
-    if(slashCount == board_.GetXSize()) return true;
+    // Check diagonals (assuming square board)
+    if (board_.GetXSize() == board_.GetYSize())
+    {
+        for (int i = 0; i < board_.GetXSize(); ++i)
+        {
+            if (board_.GetCell(i, i) == player) backSlashCount++;
+            if (board_.GetCell(i, board_.GetYSize() - 1 - i) == player) slashCount++;
+        }
+        if(backSlashCount == board_.GetXSize() || slashCount == board_.GetXSize()) return true;
+    }
 
     return false;
 }
 
 bool TicTacToeGame::IsGameOver() const
 {
-    return false;
+    return CheckWin() || board_.IsBoardFull();
 }
 
 bool TicTacToeGame::MakeMove(int xPosition, int yPosition, char player)
 {
-    if(!IsGameOver() || CheckWin())
+    if(IsGameOver()) return false;
+
+    if (board_.SetCell(xPosition, yPosition, player))
     {
         logManager_->logInfo(std::source_location::current(), std::format("{} Makes move to ({},{})", player, xPosition, yPosition));
-        board_.SetCell(xPosition, yPosition, player);
-
-        if(CheckWin())
-        {
-            logManager_->logInfo(std::source_location::current(), std::format("{} Is Won.", player));
-            std::cout << player << " Is Won." << "\n";
-        }
-        else
-        {
-            if(IsGameOver()) {
-                logManager_->logInfo(std::source_location::current(), "A Draw!");
-                std::cout << "A Draw!\n";
-            }
-
-            return false;
-        }
+        return true;
     }
-
-    return true;
+    return false;
 }
 
-void TicTacToeGame::DrawBoard() 
+char TicTacToeGame::GetCurrentPlayer() const
 {
-    ConsoleRenderer renderer;
-    renderer.RenderBoard(board_);
+    return currentPlayer_;
+}
+
+void TicTacToeGame::SwitchPlayer()
+{
+    currentPlayer_ = (currentPlayer_ == Board::XCHAR) ? Board::OCHAR : Board::XCHAR;
 }
