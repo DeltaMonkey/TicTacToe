@@ -1,6 +1,7 @@
 #include "Includes/ConsoleInputHandler.h"
 #include "Includes/ConsoleRenderer.h"
 #include "Includes/TicTacToeGame.h"
+#include "Includes/HumanPlayer.h"
 
 #include <iostream>
 
@@ -21,8 +22,12 @@ int main()
         return 0;
     }
 
-    // Day 11 & Day 12 Architecture: Dependency Injection and Game Loop inside start()
-    TicTacToeGame ticTacToeGame(&renderer, &inputHandler, 3, 3);
+    // Day 13 & 14 Architecture: Player Abstraction
+    HumanPlayer player1('X', &inputHandler);
+    HumanPlayer player2('O', &inputHandler);
+
+    // The game is now concerned with "players," not "inputhandlers."
+    TicTacToeGame ticTacToeGame(&renderer, &player1, &player2, 3, 3);
     ticTacToeGame.start();
 
     return 0;

@@ -3,13 +3,13 @@
 #include "IGame.h"
 #include "Board.h"
 #include "IRenderer.h"
-#include "IInputHandler.h"
+#include "IPlayer.h"
 #include "../Includes/LogManager.h"
 
 class TicTacToeGame : public IGame
 {
     public:
-        TicTacToeGame(IRenderer* renderer, IInputHandler* inputHandler, int xSize = 3, int ySize = 3);
+        TicTacToeGame(IRenderer* renderer, IPlayer* player1, IPlayer* player2, int xSize = 3, int ySize = 3);
         void start() override;
         bool CheckWin() const override;
         bool IsGameOver() const override;
@@ -21,9 +21,10 @@ class TicTacToeGame : public IGame
     protected:
         Board board_;
         IRenderer* renderer_;
-        IInputHandler* inputHandler_;
         LogManager* logManager_ = nullptr;
-        char currentPlayer_;
+        IPlayer* player1_;
+        IPlayer* player2_;
+        IPlayer* currentPlayerObj_;
 
         bool CheckWin(char player) const;
 };

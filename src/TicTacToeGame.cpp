@@ -5,31 +5,31 @@
 #include <format>
 #include <source_location>
 
-TicTacToeGame::TicTacToeGame(IRenderer* renderer, IInputHandler* inputHandler, int xSize, int ySize) 
-    : board_(xSize, ySize), renderer_(renderer), inputHandler_(inputHandler), currentPlayer_(Board::XCHAR)
+TicTacToeGame::TicTacToeGame(IRenderer* renderer, IPlayer* player1, IPlayer* player2, int xSize, int ySize) 
+    : board_(xSize, ySize), renderer_(renderer), player1_(player1), player2_(player2), currentPlayerObj_(player1)
 {
     logManager_ = LogManager::GetInstance("Logs");
 }
 
 void TicTacToeGame::start()
 {
-    currentPlayer_ = Board::XCHAR;
+    currentPlayerObj_ = player1_;
     
     renderer_->RenderMessage("Game Started!");
     
     while (!IsGameOver())
     {
         renderer_->RenderBoard(board_);
-        renderer_->RenderMessage(std::string("Player ") + currentPlayer_ + "'s turn.");
+        renderer_->RenderMessage(std::string("Player ") + currentPlayerObj_->GetSymbol() + "'s turn.");
         
-        std::pair<int, int> coords = inputHandler_->GetCoordinates();
+        std::pair<int, int> coords = currentPlayerObj_->DecideMove(board_);
         
-        if (MakeMove(coords.first, coords.second, currentPlayer_))
+        if (MakeMove(coords.first, coords.second, currentPlayerObj_->GetSymbol()))
         {
             if (CheckWin())
             {
                 renderer_->RenderBoard(board_);
-                renderer_->RenderMessage(std::string("Player ") + currentPlayer_ + " won!");
+                renderer_->RenderMessage(std::string("Player ") + currentPlayerObj_->GetSymbol() + " won!");
                 break;
             }
             else if (IsGameOver())
@@ -107,10 +107,10 @@ bool TicTacToeGame::MakeMove(int xPosition, int yPosition, char player)
 
 char TicTacToeGame::GetCurrentPlayer() const
 {
-    return currentPlayer_;
+    return currentPlayerObj_->GetSymbol();
 }
 
 void TicTacToeGame::SwitchPlayer()
 {
-    currentPlayer_ = (currentPlayer_ == Board::XCHAR) ? Board::OCHAR : Board::XCHAR;
+    currentPlayerObj_ = (currentPlayerObj_ == player1_) ? player2_ : player1_;
 }
