@@ -46,19 +46,26 @@ bool Board::SetCell(int xPosition, int yPosition, char symbol)
     return false;
 }
 
-char Board::GetCell(int xPosition, int yPosition) const
+std::optional<char> Board::GetCell(int xPosition, int yPosition) const
 {
     if(IsPositionInRange(xPosition, yPosition))
     {
         return board_[xPosition][yPosition];
     }
 
-    return Board::OUTOFRANGECHAR;
+    // If out of bounds, we return an empty optional, not a meaningless '-' character.
+    return std::nullopt;
 }
 
 bool Board::IsCellFull(int xPosition, int yPosition) const
 {
-    return GetCell(xPosition, yPosition) != Board::EMPTYCHAR;
+    std::optional<char> cell = GetCell(xPosition, yPosition);
+    
+    // If the cell is out of bounds, no move can be made there, so we consider it "not available (full)".
+    if (!cell.has_value()) return true; 
+
+    // If the cell is within bounds, check its value.
+    return cell.value() != Board::EMPTYCHAR;
 }
 
 bool Board::IsBoardFull() const

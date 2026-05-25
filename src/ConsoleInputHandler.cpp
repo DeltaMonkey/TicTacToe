@@ -21,7 +21,7 @@ std::pair<int, int> ConsoleInputHandler::GetCoordinates()
         std::cout << "Please enter X and Y coordinates (Example: 2 1): ";
         std::cin >> x >> y;
 
-        // İf user enters characters or data entery failed
+        // If user enters characters or data entry failed
         if(std::cin.fail())
         {
             std::cout << "Error: Please just enter numbers!\n";

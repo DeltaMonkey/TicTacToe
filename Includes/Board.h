@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <optional>
 
 class Board
 {
@@ -11,16 +12,13 @@ class Board
         bool IsPositionInRange(int xPosition, int yPosition) const; 
 
     public:
-        static const char XCHAR = 'X';
-        static const char OCHAR = 'O';
         static const char EMPTYCHAR = ' ';
-        static const char OUTOFRANGECHAR = '-';
 
         Board(int xSize, int ySize);
         ~Board();
 
         bool SetCell(int xPosition, int yPosition, char symbol);
-        char GetCell(int xPosition, int yPosition) const;
+        std::optional<char> GetCell(int xPosition, int yPosition) const;
         bool IsCellFull(int xPosition, int yPosition) const;
         bool IsBoardFull() const;
 

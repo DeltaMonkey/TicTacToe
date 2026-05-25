@@ -5,9 +5,19 @@
 void ConsoleRenderer::RenderBoard(const Board& board)
 {
     
-    for(int y = 0; y <= board.GetYSize() * 4 ; y++)
+    // Draw top indices
+    std::cout << "  ";
+    for(int x = 0; x < board.GetXSize(); x++)
+    {
+        std::cout << "   " << (x + 1);
+    }
+    std::cout << "\n";
+
+    // Draw top border
+    std::cout << "  ";
+    for(int i = 0; i <= board.GetXSize() * 4 ; i++)
     {   
-        if(y % 4 == 0)
+        if(i % 4 == 0)
         {
             std::cout << "+";
         }
@@ -21,15 +31,18 @@ void ConsoleRenderer::RenderBoard(const Board& board)
 
     for(int y = 0; y < board.GetYSize(); y++)
     {
+        std::cout << (y + 1) << " "; // Draw row index
         for(int x = 0; x < board.GetXSize(); x++)
         {
-            std::cout << "| " << board.GetCell(x, y) << " ";
+            std::cout << "| " << board.GetCell(x, y).value_or(Board::EMPTYCHAR) << " ";
         }
         std::cout << "|\n";
 
-        for(int y = 0; y <= board.GetYSize() * 4 ; y++)
+        // Draw bottom border for the current row
+        std::cout << "  ";
+        for(int i = 0; i <= board.GetXSize() * 4 ; i++)
         {   
-            if(y % 4 == 0)
+            if(i % 4 == 0)
             {
                 std::cout << "+";
             }

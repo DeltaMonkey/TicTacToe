@@ -2,11 +2,19 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "CMake Configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["-S", "${workspaceFolder}", "-B", "${workspaceFolder}/Build", "-DCMAKE_BUILD_TYPE=Debug"],
+            "problemMatcher": []
+        },
+        {
             "label": "Build TicTacToe (Debug)",
             "type": "shell",
             "command": "cmake",
-            "args": ["--build", "Build", "--config", "Debug"],
-            "group": { "kind": "build", "isDefault": true }
+            "args": ["--build", "${workspaceFolder}/Build", "--config", "Debug"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc", "$msCompile"]
         }
     ]
 }

@@ -49,7 +49,7 @@ void TicTacToeGame::start()
 
 bool TicTacToeGame::CheckWin() const
 {   
-    return CheckWin(Board::XCHAR) || CheckWin(Board::OCHAR);
+    return CheckWin(player1_->GetSymbol()) || CheckWin(player2_->GetSymbol());
 }
 
 bool TicTacToeGame::CheckWin(char player) const{
