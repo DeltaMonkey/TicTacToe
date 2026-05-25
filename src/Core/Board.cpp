@@ -1,5 +1,5 @@
-#include "../Includes/Board.h"
-#include "../Includes/LogManager.h"
+#include "../../Includes/Core/Board.h"
+#include "../../Includes/Utils/LogManager.h"
 
 Board::Board(int xSize, int ySize): 
     xSize_(xSize), ySize_(ySize)

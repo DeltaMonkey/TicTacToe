@@ -1,6 +1,6 @@
-#include "../Includes/ConsoleInputHandler.h"
+#include "../../Includes/Console/ConsoleInputHandler.h"
 
-#include "../Includes/LogManager.h"
+#include "../../Includes/Utils/LogManager.h"
 
 #include <format>
 #include <iostream>

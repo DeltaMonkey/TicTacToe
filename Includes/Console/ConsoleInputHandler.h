@@ -1,8 +1,8 @@
 #pragma once
 
 #include <utility>
-#include "IInputHandler.h"
-#include "LogManager.h"
+#include "../Interfaces/IInputHandler.h"
+#include "../Utils/LogManager.h"
 
 class ConsoleInputHandler : public IInputHandler
 {

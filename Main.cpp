@@ -1,7 +1,7 @@
-#include "Includes/ConsoleInputHandler.h"
-#include "Includes/ConsoleRenderer.h"
-#include "Includes/TicTacToeGame.h"
-#include "Includes/HumanPlayer.h"
+#include "Includes/Console/ConsoleInputHandler.h"
+#include "Includes/Console/ConsoleRenderer.h"
+#include "Includes/Core/TicTacToeGame.h"
+#include "Includes/Core/HumanPlayer.h"
 
 #include <iostream>
 

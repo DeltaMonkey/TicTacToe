@@ -1,7 +1,7 @@
 #pragma once
 
-#include "IPlayer.h"
-#include "IInputHandler.h"
+#include "../Interfaces/IPlayer.h"
+#include "../Interfaces/IInputHandler.h"
 
 class HumanPlayer: public IPlayer
 {

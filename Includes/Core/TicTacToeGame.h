@@ -1,10 +1,10 @@
 #pragma once
 
-#include "IGame.h"
+#include "../Interfaces/IGame.h"
 #include "Board.h"
-#include "IRenderer.h"
-#include "IPlayer.h"
-#include "../Includes/LogManager.h"
+#include "../Interfaces/IRenderer.h"
+#include "../Interfaces/IPlayer.h"
+#include "../Utils/LogManager.h"
 
 class TicTacToeGame : public IGame
 {

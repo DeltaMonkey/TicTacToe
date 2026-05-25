@@ -1,6 +1,6 @@
 #pragma once
 
-#include "IRenderer.h"
+#include "../Interfaces/IRenderer.h"
 
 class ConsoleRenderer: public IRenderer
 {

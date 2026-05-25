@@ -1,5 +1,5 @@
-#include "../Includes/TicTacToeGame.h"
-#include "../Includes/LogManager.h"
+#include "../../Includes/Core/TicTacToeGame.h"
+#include "../../Includes/Utils/LogManager.h"
 
 #include <iostream>
 #include <format>

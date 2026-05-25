@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Board.h"
+#include "../Core/Board.h"
 
 #include <utility>
 

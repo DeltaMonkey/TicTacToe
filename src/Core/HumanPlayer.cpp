@@ -1,4 +1,4 @@
-#include "../Includes/HumanPlayer.h"
+#include "../../Includes/Core/HumanPlayer.h"
 
 HumanPlayer::HumanPlayer(char symbol, IInputHandler* inputHandler)
     : symbol_(symbol), inputHandler_(inputHandler)
