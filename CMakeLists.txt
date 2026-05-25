@@ -6,6 +6,6 @@ project(TicTacToe CXX)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_BINARY_DIR})
 
-add_executable(TicTacToe Main.cpp src/Utils/LogManager.cpp src/Core/Board.cpp src/Core/TicTacToeGame.cpp src/Console/ConsoleRenderer.cpp src/Console/ConsoleInputHandler.cpp src/Core/HumanPlayer.cpp)
+add_executable(TicTacToe Main.cpp src/Utils/LogManager.cpp src/Core/Board.cpp src/Core/TicTacToeGame.cpp src/Console/ConsoleRenderer.cpp src/Console/ConsoleInputHandler.cpp src/Core/HumanPlayer.cpp src/Core/GameStateMachine.cpp)
 
 target_compile_features(TicTacToe PRIVATE cxx_std_20)
