@@ -15,7 +15,9 @@ void PlayingAIState::OnEnter()
 {
     player1_ = std::make_unique<HumanPlayer>('X', inputHandler_);
     player2_ = std::make_unique<AIPlayer>('O');
-    game_ = std::make_unique<TicTacToeGame>(renderer_, player1_.get(), player2_.get(), 3, 3);
+    
+    int boardSize = inputHandler_->GetBoardSize();
+    game_ = std::make_unique<TicTacToeGame>(renderer_, player1_.get(), player2_.get(), boardSize, boardSize);
 }
 
 void PlayingAIState::OnUpdate()

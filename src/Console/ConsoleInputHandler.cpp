@@ -21,23 +21,19 @@ std::pair<int, int> ConsoleInputHandler::GetCoordinates()
         std::cout << "Please enter X and Y coordinates (Example: 2 1): ";
         std::cin >> x >> y;
 
-        // If user enters characters or data entry failed
-        if(std::cin.fail())
+        // Tüm girişlerden sonra (başarılı veya başarısız) cin belleğini temizliyoruz:
+        bool failed = std::cin.fail();
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if(failed)
         {
             std::cout << "Error: Please just enter numbers!\n";
-
-            // 1. Step: clear fail flag
-            std::cin.clear();
-
-            // 2. Step: clear wrong characters in the buffer
-            // Clears and ignores all characters untill ('\n')
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "---------------------------------------\n";
 
             continue; // Return back to start of the loop and request data entry again.
         }
 
-        // If data entry is success break the loop.
         break;
     }
 
@@ -55,24 +51,47 @@ int ConsoleInputHandler::GetMenuSelection(int maxOption)
         std::cout << std::format("What you want to do? (Between 1-{}): ", maxOption);
         std::cin >> selection;
 
-        if(std::cin.fail() || selection < 1 || selection > maxOption)
+        bool failed = std::cin.fail();
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if(failed || selection < 1 || selection > maxOption)
         {
             std::cout << std::format("Error: Please just enter numbers between 1-{}!\n", maxOption);
-
-            // 1. Step: clear fail flag
-            std::cin.clear();
-
-            // 2. Step: clear wrong characters in the buffer
-            // Clears and ignores all characters untill ('\n')
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "---------------------------------------\n";
 
             continue;  // Return back to start of the loop and request data entry again.
         }
 
-        // If data entry is success break the loop.
         break;
     }
 
     return selection;
+}
+
+int ConsoleInputHandler::GetBoardSize()
+{
+    int size = 0;
+
+    while(true)
+    {
+        std::cout << "Lutfen oyun tahtasi boyutunu girin (Orn: 3x3 icin 3, 4x4 icin 4, 5x5 icin 5): ";
+        std::cin >> size;
+
+        bool failed = std::cin.fail();
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if(failed || size < 3)
+        {
+            std::cout << "Hata: Lutfen 3 veya daha buyuk bir sayi girin!\n";
+            std::cout << "---------------------------------------\n";
+            continue;
+        }
+        
+        break;
+    }
+
+    logManager_->logInfo(std::source_location::current(), std::format(" Board size input: {}x{}", size, size));
+    return size;
 }

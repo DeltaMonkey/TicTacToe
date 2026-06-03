@@ -10,6 +10,7 @@ class ConsoleInputHandler : public IInputHandler
         ConsoleInputHandler();
         std::pair<int, int> GetCoordinates() override;
         int GetMenuSelection(int maxOption) override;
+        int GetBoardSize();
 
     private:
         LogManager* logManager_ = nullptr;
