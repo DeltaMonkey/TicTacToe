@@ -12,6 +12,7 @@ class GameStateMachine
         void PushState(std::unique_ptr<IGameState> newState);
         void PopState();
         void Update();
+        bool IsEmpty() const;
 
     private:
         std::stack<std::unique_ptr<IGameState>> states_;

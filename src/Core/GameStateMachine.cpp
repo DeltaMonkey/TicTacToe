@@ -23,3 +23,8 @@ void GameStateMachine::Update()
         states_.top()->OnUpdate();
     }
 }
+
+bool GameStateMachine::IsEmpty() const
+{
+    return states_.empty();
+}
