@@ -20,6 +20,7 @@ void PlayingState::OnEnter()
 void PlayingState::OnUpdate()
 {
     game_->start();
+    stateMachine_.PopState();
 }
 
 void PlayingState::OnExit()

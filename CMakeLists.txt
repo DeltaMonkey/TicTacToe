@@ -16,6 +16,7 @@ src/Console/ConsoleInputHandler.cpp
 src/Core/HumanPlayer.cpp 
 src/Core/GameStateMachine.cpp 
 src/Core/MainMenuState.cpp
-src/Core/PlayingState.cpp)
+src/Core/PlayingState.cpp
+src/Core/Application.cpp)
 
 target_compile_features(TicTacToe PRIVATE cxx_std_20)
