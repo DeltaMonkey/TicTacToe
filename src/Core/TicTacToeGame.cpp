@@ -99,7 +99,7 @@ bool TicTacToeGame::MakeMove(int xPosition, int yPosition, char player)
 
     if (board_.SetCell(xPosition, yPosition, player))
     {
-        logManager_->logInfo(std::source_location::current(), std::format("{} Makes move to ({},{})", player, xPosition, yPosition));
+        logManager_->logInfo(std::source_location::current(), std::format("{} Makes move to ({},{})", player, xPosition+1, yPosition+1));
         return true;
     }
     return false;

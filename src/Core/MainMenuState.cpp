@@ -1,6 +1,7 @@
 #include "../../Includes/Core/MainMenuState.h"
 
 #include "../../Includes/Core/PlayingState.h"
+#include "../../Includes/Core/PlayingAIState.h"
 
 #include <vector>
 #include <string>
@@ -17,16 +18,20 @@ void MainMenuState::OnEnter()
 
 void MainMenuState::OnUpdate()
 {
-    std::vector<std::string> options = {"Play Tic-Tac-Toe", "Exit"};
+    std::vector<std::string> options = {"Play Tic-Tac-Toe", "Play Tic-Tac-Toe With Computer", "Exit"};
     renderer_->RenderMenu(options);
 
-    int selection = inputHandler_->GetMenuSelection(2);
+    int selection = inputHandler_->GetMenuSelection(3);
 
     if (selection == 1)
     {
         stateMachine_.PushState(std::make_unique<PlayingState>(stateMachine_, renderer_, inputHandler_));
     }
-    else if (selection == 2)
+     else if (selection == 2)
+    {
+        stateMachine_.PushState(std::make_unique<PlayingAIState>(stateMachine_, renderer_, inputHandler_));
+    }
+    else if (selection == 3)
     {
         stateMachine_.PopState(); // Pop called, state machine is now empty.
     }
