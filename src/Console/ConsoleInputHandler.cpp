@@ -75,7 +75,7 @@ int ConsoleInputHandler::GetBoardSize()
 
     while(true)
     {
-        std::cout << "Lutfen oyun tahtasi boyutunu girin (Orn: 3x3 icin 3, 4x4 icin 4, 5x5 icin 5): ";
+        std::cout << "Please enter the board size (e.g., 3 for 3x3, 4 for 4x4, 5 for 5x5): ";
         std::cin >> size;
 
         bool failed = std::cin.fail();
@@ -84,7 +84,7 @@ int ConsoleInputHandler::GetBoardSize()
 
         if(failed || size < 3)
         {
-            std::cout << "Hata: Lutfen 3 veya daha buyuk bir sayi girin!\n";
+            std::cout << "Error: Please enter a number 3 or greater!\n";
             std::cout << "---------------------------------------\n";
             continue;
         }
@@ -94,4 +94,31 @@ int ConsoleInputHandler::GetBoardSize()
 
     logManager_->logInfo(std::source_location::current(), std::format(" Board size input: {}x{}", size, size));
     return size;
+}
+
+int ConsoleInputHandler::GetColumn()
+{
+    int col = 0;
+
+    while(true)
+    {
+        std::cout << "Please enter a column number (e.g., between 1-7): ";
+        std::cin >> col;
+
+        bool failed = std::cin.fail();
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if(failed)
+        {
+            std::cout << "Error: Please enter numbers only!\n";
+            std::cout << "---------------------------------------\n";
+            continue;
+        }
+        
+        break;
+    }
+
+    logManager_->logInfo(std::source_location::current(), std::format(" Column input: {}", col));
+    return col;
 }

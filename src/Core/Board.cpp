@@ -28,7 +28,7 @@ Board::~Board()
 
 bool Board::IsPositionInRange(int xPosition, int yPosition) const
 {
-    if(xPosition >= xSize_ || yPosition >= ySize_)
+    if(xPosition < 0 || xPosition >= xSize_ || yPosition < 0 || yPosition >= ySize_)
     {
         return false;
     }
@@ -40,7 +40,7 @@ bool Board::SetCell(int xPosition, int yPosition, char symbol)
 {
     if(!IsCellFull(xPosition, yPosition) && IsPositionInRange(xPosition, yPosition))
     {
-        board_[xPosition][yPosition] = symbol;
+        board_[yPosition][xPosition] = symbol;
         return true;
     }
     return false;
@@ -50,7 +50,7 @@ std::optional<char> Board::GetCell(int xPosition, int yPosition) const
 {
     if(IsPositionInRange(xPosition, yPosition))
     {
-        return board_[xPosition][yPosition];
+        return board_[yPosition][xPosition];
     }
 
     // If out of bounds, we return an empty optional, not a meaningless '-' character.

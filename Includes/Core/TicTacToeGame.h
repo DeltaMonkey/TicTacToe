@@ -1,7 +1,6 @@
 #pragma once
 
 #include "../Interfaces/IGame.h"
-#include "Board.h"
 #include "../Interfaces/IRenderer.h"
 #include "../Interfaces/IPlayer.h"
 #include "../Utils/LogManager.h"

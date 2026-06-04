@@ -7,6 +7,7 @@
 #include "../Interfaces/IInputHandler.h"
 #include "../Interfaces/IPlayer.h"
 #include "../Interfaces/IGame.h"
+#include "../Utils/LogManager.h"
 
 #include <memory>
 
@@ -27,4 +28,5 @@ class PlayingAIState : public IGameState
         std::unique_ptr<IPlayer> player1_;
         std::unique_ptr<IPlayer> player2_;
         std::unique_ptr<IGame> game_;
+        LogManager* logManager_ = nullptr;
 };

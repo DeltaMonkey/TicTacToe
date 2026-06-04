@@ -1,9 +1,9 @@
 #include "../../Includes/Core/TicTacToeGame.h"
 #include "../../Includes/Utils/LogManager.h"
 
-#include <iostream>
 #include <format>
 #include <source_location>
+#include <utility>
 
 TicTacToeGame::TicTacToeGame(IRenderer* renderer, IPlayer* player1, IPlayer* player2, int xSize, int ySize) 
     : board_(xSize, ySize), renderer_(renderer), player1_(player1), player2_(player2), currentPlayerObj_(player1)
@@ -15,12 +15,19 @@ void TicTacToeGame::start()
 {
     currentPlayerObj_ = player1_;
     
-    renderer_->RenderMessage("Game Started!");
+    std::pair<std::string, TextColor> statusMessage = {"Game Started!", TextColor::Green};
+    
+    logManager_->logInfo(std::source_location::current(), "TicTacToe Game Started.");
     
     while (!IsGameOver())
     {
         renderer_->RenderBoard(board_);
-        renderer_->RenderMessage(std::string("Player ") + currentPlayerObj_->GetSymbol() + "'s turn.");
+        if (!statusMessage.first.empty())
+        {
+            renderer_->RenderMessage(statusMessage.first, statusMessage.second);
+            statusMessage.first = "";
+        }
+        renderer_->RenderMessage(std::string("Player ") + currentPlayerObj_->GetSymbol() + "'s turn.", TextColor::Green);
         
         std::pair<int, int> coords = currentPlayerObj_->DecideMove(board_);
         
@@ -28,21 +35,24 @@ void TicTacToeGame::start()
         {
             if (CheckWin())
             {
+                logManager_->logInfo(std::source_location::current(), std::format("Player {} won TicTacToe!", currentPlayerObj_->GetSymbol()));
                 renderer_->RenderBoard(board_);
-                renderer_->RenderMessage(std::string("Player ") + currentPlayerObj_->GetSymbol() + " won!");
+                renderer_->RenderMessage(std::string("Player ") + currentPlayerObj_->GetSymbol() + " won!", TextColor::Yellow);
                 break;
             }
             else if (IsGameOver())
             {
+                logManager_->logInfo(std::source_location::current(), "TicTacToe game ended in a draw.");
                 renderer_->RenderBoard(board_);
-                renderer_->RenderMessage("It's a draw!");
+                renderer_->RenderMessage("It's a draw!", TextColor::Yellow);
                 break;
             }
             SwitchPlayer();
         }
         else
         {
-            renderer_->RenderMessage("Invalid move! Please try again.");
+            logManager_->logError(std::source_location::current(), std::format("Invalid move attempt by Player {} at ({},{})", currentPlayerObj_->GetSymbol(), coords.first+1, coords.second+1));
+            statusMessage = {"Invalid move! Please try again.", TextColor::Red};
         }
     }
 }
