@@ -19,6 +19,7 @@ set(SOURCES
     src/Core/PlayingState.cpp
     src/Core/Application.cpp
     src/Core/AIPlayer.cpp
+    src/Core/MinimaxAIPlayer.cpp
     src/Core/PlayingAIState.cpp
     src/Core/TicTacToeFactory.cpp
     src/Core/ConnectFourFactory.cpp

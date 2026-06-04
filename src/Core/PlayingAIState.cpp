@@ -1,7 +1,7 @@
 #include "../../Includes/Core/PlayingAIState.h"
 
 #include "../../Includes/Core/HumanPlayer.h"
-#include "../../Includes/Core/AIPlayer.h"
+#include "../../Includes/Core/MinimaxAIPlayer.h"
 #include "../../Includes/Core/TicTacToeGame.h"
 
 #include <iostream>
@@ -18,7 +18,7 @@ void PlayingAIState::OnEnter()
     logManager_->logInfo(std::source_location::current(), "Entering PlayingAIState.");
     
     player1_ = std::make_unique<HumanPlayer>('X', inputHandler_);
-    player2_ = std::make_unique<AIPlayer>('O');
+    player2_ = std::make_unique<MinimaxAIPlayer>('O', 'X'); // O -> AI sembolü, X -> Rakip (İnsan) sembolü
     
     int boardSize = inputHandler_->GetBoardSize();
     game_ = std::make_unique<TicTacToeGame>(renderer_, player1_.get(), player2_.get(), boardSize, boardSize);
